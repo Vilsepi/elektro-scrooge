@@ -17,7 +17,7 @@
 - Pulumi helpers: `pnpm run pulumi:preview`, `pnpm run deploy`, `pnpm run pulumi:destroy` (require configured stack and AWS creds).
 
 ## Coding Style & Naming Conventions
-- TypeScript, strict mode (`tsconfig.json`) with ES2019/CommonJS output; prefer explicit types and avoid `any`.
+- TypeScript, strict mode (`tsconfig.json`) with ES2024/CommonJS output targeting Node.js 26 (see `.nvmrc`); prefer explicit types and avoid `any`.
 - Two-space indentation, camelCase for variables/functions, PascalCase for classes/types.
 - Keep side effects isolated; pure functions (e.g., pricing math) are easier to test.
 - Follow ESLint defaults; fix warnings instead of disabling rules. Keep imports minimal and ordered logically (std libs → third-party → local).

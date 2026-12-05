@@ -10,6 +10,8 @@ The app pulls hourly spot prices for Nord Pool and adds electricity company marg
 
 ## Getting started
 
+Requires Node.js 26 (see `.nvmrc`) and [pnpm](https://pnpm.io/).
+
     pnpm install
     pnpm run build
     pnpm run start

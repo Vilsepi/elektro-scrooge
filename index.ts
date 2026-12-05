@@ -53,7 +53,8 @@ const lambdaArchiveObject = new aws.s3.BucketObject("elektro-scrooge-lambda-arch
 });
 
 const lambdaFunction = new aws.lambda.Function("elektro-scrooge-postPrice", {
-    runtime: aws.lambda.Runtime.NodeJS22dX,
+    // @pulumi/aws has no enum constant for Node.js 26 yet
+    runtime: "nodejs26.x",
     handler: "index.handler",
     role: lambdaRole.arn,
     s3Bucket: lambdaDeploymentBucket.bucket,

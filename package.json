@@ -6,7 +6,7 @@
     "@pulumi/aws": "^7.12.0",
     "@pulumi/pulumi": "^3.208.0",
     "@types/jest": "^30.0.0",
-    "@types/node": "^22.19.1",
+    "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.47.0",
     "@typescript-eslint/parser": "^8.47.0",
     "canvas": "^3.2.0",
@@ -52,5 +52,8 @@
     "url": "https://github.com/Vilsepi/elektro-scrooge/issues"
   },
   "homepage": "https://github.com/Vilsepi/elektro-scrooge#readme",
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=26"
+  }
 }
