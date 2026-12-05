@@ -119,7 +119,7 @@ export const renderGraph = async (pricesToday: AggregatedSpotPricesResponse, pri
   };
 
   const isInAws = !!process.env.LAMBDA_TASK_ROOT;
-  let filePath = '';
+  let filePath: string;
   if (isInAws) {
     // Lambda runtime does not contain any fonts so we need to manually include one
     registerFont(path.resolve(__dirname, 'Roboto-Regular.ttf'), { family: 'Roboto' });

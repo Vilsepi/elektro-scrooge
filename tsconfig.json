@@ -5,6 +5,7 @@
     "lib": ["ES2024"],
     "declaration": true,
     "outDir": "dist",
+    "rootDir": "src",
     "removeComments": true,
 
     /* Strict Type-Checking Options */
@@ -22,7 +23,8 @@
     /* Advanced Options */
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "types": ["node", "jest"]
   },
   "include": [
     "src/**/*"
