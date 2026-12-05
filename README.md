@@ -10,9 +10,9 @@ The app pulls hourly spot prices for Nord Pool and adds electricity company marg
 
 ## Getting started
 
-    npm install
-    npm run build
-    npm run start
+    pnpm install
+    pnpm run build
+    pnpm run start
 
 By default, when ran locally, the program will do a dryrun, printing the price data, the text messages that would be sent to Telegram, and outputs the price graph as `graph.png` into the root of the repo. It will call the upstream API for the prices, but it will not call Telegram API.
 
@@ -20,12 +20,12 @@ In order to send messages to Telegram, you'll need to setup a Telegram bot and a
 
 ### Testing
 
-    npm run build
-    npm run lint
-    npm run test:unit
-    npm run test:integration
+    pnpm run build
+    pnpm run lint
+    pnpm run test:unit
+    pnpm run test:integration
 
-Unit tests can be run completely offline, while integration tests call the remote API. Use `npm run test` to run all tests.
+Unit tests can be run completely offline, while integration tests call the remote API. Use `pnpm run test` to run all tests.
 
 ### Deployment prerequisites
 
@@ -40,8 +40,8 @@ Unfortunately, there's several manual steps to completely deploy this project:
 
 Install Pulumi CLI and configure your stack:
 
-    npm install
-    npm run build
+    pnpm install
+    pnpm run build
     pulumi install
 
     export AWS_PROFILE=heap
@@ -55,9 +55,9 @@ Install Pulumi CLI and configure your stack:
 Deploy:
 
     export AWS_PROFILE=heap
-    npm run deploy
+    pnpm run deploy
 
 To remove all resources:
 
     export AWS_PROFILE=heap
-    npm run pulumi:destroy
+    pnpm run pulumi:destroy

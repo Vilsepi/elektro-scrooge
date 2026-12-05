@@ -9,12 +9,12 @@
 - Infra-as-code lives in `Pulumi.yaml` and `Pulumi.*.yaml`; secrets templates are in `secrets.example.yml`.
 
 ## Build, Test, and Development Commands
-- Install deps: `npm install`.
-- Compile for Lambda/local run: `npm run build` (TypeScript -> `dist/`, copies font/package manifests, installs prod-only deps in `dist/`).
-- Run built artifact locally (dry run logs instead of sending Telegram): `npm run start`.
-- Lint: `npm run lint` (ESLint with TypeScript/Jest configs).
-- Tests: `npm run test:unit` for unit tests (offline, fast); `npm run test:integration` for integration tests (requires network, calls remote API); `npm test` for all suites. **AI agents should only run `npm run test:unit` to avoid network calls and keep tests fast.**
-- Pulumi helpers: `npm run pulumi:preview`, `npm run pulumi:up`, `npm run pulumi:destroy` (require configured stack and AWS creds).
+- Install deps: `pnpm install`.
+- Compile for Lambda/local run: `pnpm run build` (TypeScript -> `dist/`, copies package manifests and lockfile, installs prod-only deps into a flat `dist/node_modules`). Native build scripts are allow-listed under `allowBuilds` in `pnpm-workspace.yaml`..
+- Run built artifact locally (dry run logs instead of sending Telegram): `pnpm run start`.
+- Lint: `pnpm run lint` (ESLint with TypeScript/Jest configs).
+- Tests: `pnpm run test:unit` for unit tests (offline, fast); `pnpm run test:integration` for integration tests (requires network, calls remote API); `pnpm test` for all suites. **AI agents should only run `pnpm run test:unit` to avoid network calls and keep tests fast.**
+- Pulumi helpers: `pnpm run pulumi:preview`, `pnpm run deploy`, `pnpm run pulumi:destroy` (require configured stack and AWS creds).
 
 ## Coding Style & Naming Conventions
 - TypeScript, strict mode (`tsconfig.json`) with ES2019/CommonJS output; prefer explicit types and avoid `any`.
@@ -25,11 +25,11 @@
 ## Testing Guidelines
 - Jest is the test runner; name files `*.test.ts` or place under `__tests__/`.
 - Unit tests (in `__tests__/unit/`) should cover pricing math and rendering helpers; they run completely offline and are fast. Integration tests (in `__tests__/integration/`) may hit the live remote API.
-- **AI agents must only run `npm run test:unit`** - never run integration tests as they require network access and may be slow or flaky.
+- **AI agents must only run `pnpm run test:unit`** - never run integration tests as they require network access and may be slow or flaky.
 - Use `nock` to mock HTTP if you need deterministic results. Add fixtures under `__tests__` when helpful.
 
 ## Commit & Pull Request Guidelines
 - Git history favors short, imperative summaries (`Remove…`, `Fix…`, `Cleanup…`). Match that tone and keep scope focused.
-- Before opening a PR, run `npm run lint` and `npm run test:unit`; include results in the description. Integration tests run separately in CI.
+- Before opening a PR, run `pnpm run lint` and `pnpm run test:unit`; include results in the description. Integration tests run separately in CI.
 - Describe the change, link issues, and call out infra or secret changes. Add screenshots of Telegram output/graphs when altering message formatting or visuals.
 - Never commit real secrets; use `secrets.yml` (gitignored) or Pulumi `config set --secret` for sensitive values (`TELEGRAM_BOT_AUTH_TOKEN`, `TELEGRAM_CHAT_ID`).

@@ -1,0 +1,4 @@
+allowBuilds:
+  canvas: true
+  protobufjs: true
+  unrs-resolver: true
