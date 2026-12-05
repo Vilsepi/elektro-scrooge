@@ -1,3 +1,6 @@
 name: elektro-scrooge
-runtime: nodejs
+runtime:
+  name: nodejs
+  options:
+    packagemanager: pnpm
 description: Telegram bot for electricity spot price notifications

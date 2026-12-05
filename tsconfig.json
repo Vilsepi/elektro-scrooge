@@ -1,7 +1,8 @@
 {
   "compilerOptions": {
     "target": "ES2024",
-    "module": "CommonJS",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "lib": ["ES2024"],
     "declaration": true,
     "outDir": "dist",
@@ -19,6 +20,7 @@
 
     /* Module Resolution Options */
     "esModuleInterop": true,
+    "isolatedModules": true,
 
     /* Advanced Options */
     "skipLibCheck": true,

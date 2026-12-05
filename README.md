@@ -40,7 +40,9 @@ Unfortunately, there's several manual steps to completely deploy this project:
 
 ### Deploying with Pulumi
 
-Install Pulumi CLI and configure your stack:
+Install the [Pulumi CLI](https://www.pulumi.com/docs/iac/download-install/).
+
+Then configure your stack:
 
     pnpm install
     pnpm run build
